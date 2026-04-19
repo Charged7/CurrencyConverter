@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конвертер валют НБУ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="noise"></div>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-mark">₴</span>
+                <span class="logo-text">НБУ Курси</span>
+            </div>
+            <div class="header-badge">Офіційні дані НБУ</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+
+            <!-- Hero -->
+            <section class="hero">
+                <h1>Конвертер<br><em>валют</em></h1>
+                <p class="subtitle">Актуальні курси Національного банку України</p>
+            </section>
+
+            <!-- Конвертер -->
+            <section class="card converter-card">
+                <div class="card-label">Конвертація</div>
+                <div class="converter">
+                    <div class="input-group">
+                        <label>Сума</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="0.00"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label>З валюти</label>
+                        <select id="from-currency"></select>
+                    </div>
+
+                    <button id="swap-btn" title="Поміняти місцями">⇄</button>
+
+                    <div class="input-group">
+                        <label>У валюту</label>
+                        <select id="to-currency"></select>
+                    </div>
+
+                    <button id="convert-btn">Конвертувати</button>
+                </div>
+
+                <!-- Результат -->
+                <div class="result hidden" id="result">
+                    <div class="result-main">
+                        <span id="result-amount"></span>
+                        <span id="result-currency"></span>
+                    </div>
+                    <div class="result-rate" id="result-rate"></div>
+                </div>
+            </section>
+
+            <!-- Графік -->
+            <section class="card chart-card">
+                <div class="card-label">Динаміка</div>
+                <h2>Курс за 30 днів</h2>
+                <canvas id="rate-chart"></canvas>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>Курси оновлюються щодня о 10:10 · Джерело: bank.gov.ua</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+@base = http://127.0.0.1:8080
+
+### Заповнити БД курсами
+POST {{base}}/api/rates/refresh/
+
+### Актуальні курси
+GET {{base}}/api/rates/latest/
+
+### Історія USD за 30 днів
+GET {{base}}/api/rates/history/?currency=USD&days=30
+
+### Історія EUR за 7 днів
+GET {{base}}/api/rates/history/?currency=EUR&days=7
+
+### Конвертація USD → EUR
+POST {{base}}/api/rates/convert/
+Content-Type: application/json
+
+{
+    "amount": 100,
+    "from_currency": "EUR",
+    "to_currency": "USD"
+}
+
+### Конвертація UAH → USD
+POST {{base}}/api/rates/convert/
+Content-Type: application/json
+
+{
+    "amount": 1000,
+    "from_currency": "UAH",
+    "to_currency": "USD"
+}
